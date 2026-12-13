@@ -1,6 +1,6 @@
-# Smart Charging
+# Watt Planner
 
-A Home Assistant custom integration (HACS), domain `smart_charging`. It
+A Home Assistant custom integration (HACS), domain `watt_planner`. It
 calculates how far to charge a battery from the grid overnight, from the
 **predicted** solar production and the expected load, and writes the result to
 number entities. The calculation is specified in
@@ -18,7 +18,7 @@ variable names.
 
 ## Translations
 
-Edit `custom_components/smart_charging/strings.json`, then run
+Edit `custom_components/watt_planner/strings.json`, then run
 `python script/translations.py` to write `translations/en.json`. The other
 languages are in `translations/<language>.json` with the same keys.
 

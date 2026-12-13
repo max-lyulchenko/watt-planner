@@ -1,10 +1,10 @@
 {
-  "title": "Smart Charging",
+  "title": "Watt Planner",
   "config": {
     "step": {
       "user": {
         "title": "Predicted production and period",
-        "description": "Smart Charging calculates from the predicted solar production, like that of Solar Forecast ML, never from the actual production. It works in the evaluation period: in the evening it uses the prediction for tomorrow, after midnight the prediction for today.",
+        "description": "Watt Planner calculates from the predicted solar production, like that of Solar Forecast ML, never from the actual production. It works in the evaluation period: in the evening it uses the prediction for tomorrow, after midnight the prediction for today.",
         "data": {
           "name": "Name of the system",
           "pred_tomorrow_entity": "Predicted production tomorrow",
@@ -75,7 +75,7 @@
     "step": {
       "init": {
         "title": "Predicted production and period",
-        "description": "Smart Charging calculates from the predicted solar production, like that of Solar Forecast ML, never from the actual production. It works in the evaluation period: in the evening it uses the prediction for tomorrow, after midnight the prediction for today.",
+        "description": "Watt Planner calculates from the predicted solar production, like that of Solar Forecast ML, never from the actual production. It works in the evaluation period: in the evening it uses the prediction for tomorrow, after midnight the prediction for today.",
         "data": {
           "pred_tomorrow_entity": "Predicted production tomorrow",
           "pred_today_entity": "Predicted production today",

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).parent.parent / "custom_components" / "smart_charging"
+ROOT = Path(__file__).parent.parent / "custom_components" / "watt_planner"
 REF = re.compile(r"\[%key:([^%]+)%\]")
 
 

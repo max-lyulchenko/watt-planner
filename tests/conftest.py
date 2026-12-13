@@ -1,4 +1,4 @@
-"""Fixtures of the Smart Charging tests."""
+"""Fixtures of the Watt Planner tests."""
 
 from datetime import datetime
 import sys
@@ -12,7 +12,7 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 import pytest_socket
 
-from custom_components.smart_charging.const import (
+from custom_components.watt_planner.const import (
     CONF_CAPACITY,
     CONF_CHARGE_MAX,
     CONF_CHARGE_MIN,

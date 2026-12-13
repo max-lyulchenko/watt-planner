@@ -1,4 +1,4 @@
-# Smart Charging
+# Watt Planner
 
 A Home Assistant integration that decides, overnight, how far to charge a
 battery from the grid. It compares the **predicted** solar production (from
@@ -45,17 +45,17 @@ per system; each has its own settings, period, targets and sensors.
 ### HACS
 
 1. HACS → ⋮ → **Custom repositories** → add
-   `https://github.com/max-lyulchenko/smart-charging`, type **Integration**.
-2. Install **Smart Charging** and restart Home Assistant.
+   `https://github.com/max-lyulchenko/watt-planner`, type **Integration**.
+2. Install **Watt Planner** and restart Home Assistant.
 
 ### By hand
 
-Copy `custom_components/smart_charging` to `config/custom_components/` and
+Copy `custom_components/watt_planner` to `config/custom_components/` and
 restart Home Assistant.
 
 ## Set-up
 
-Settings → Devices & services → **Add integration** → **Smart Charging**. The
+Settings → Devices & services → **Add integration** → **Watt Planner**. The
 set-up has three steps; the same steps change the settings later
 (**Configure**).
 

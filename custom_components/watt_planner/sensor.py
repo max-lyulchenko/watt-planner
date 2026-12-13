@@ -1,4 +1,4 @@
-"""Sensors of Smart Charging: the required charge and how it was found."""
+"""Sensors of Watt Planner: the required charge and how it was found."""
 
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -15,14 +15,14 @@ from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfEnergy
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from . import SmartChargingConfigEntry
+from . import WattPlannerConfigEntry
 from .calculation import Result
 from .const import ATTR_SOURCE, STATUSES
-from .entity import SmartChargingEntity
+from .entity import WattPlannerEntity
 
 
 @dataclass(frozen=True, kw_only=True)
-class SmartChargingSensorDescription(SensorEntityDescription):
+class WattPlannerSensorDescription(SensorEntityDescription):
     """A sensor of a value of the result."""
 
     value_fn: Callable[[Result], float | str]
@@ -30,7 +30,7 @@ class SmartChargingSensorDescription(SensorEntityDescription):
 
 
 def _energy(key: str, value_fn: Callable[[Result], float], **kwargs: Any):
-    return SmartChargingSensorDescription(
+    return WattPlannerSensorDescription(
         key=key,
         translation_key=key,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
@@ -41,9 +41,9 @@ def _energy(key: str, value_fn: Callable[[Result], float], **kwargs: Any):
     )
 
 
-SENSORS: tuple[SmartChargingSensorDescription, ...] = (
+SENSORS: tuple[WattPlannerSensorDescription, ...] = (
     # RBC_pct
-    SmartChargingSensorDescription(
+    WattPlannerSensorDescription(
         key="required_charge",
         translation_key="required_charge",
         native_unit_of_measurement=PERCENTAGE,
@@ -52,7 +52,7 @@ SENSORS: tuple[SmartChargingSensorDescription, ...] = (
         value_fn=lambda result: result.rbc_pct,
     ),
     # RBCp
-    SmartChargingSensorDescription(
+    WattPlannerSensorDescription(
         key="required_charge_fraction",
         translation_key="required_charge_fraction",
         state_class=SensorStateClass.MEASUREMENT,
@@ -60,7 +60,7 @@ SENSORS: tuple[SmartChargingSensorDescription, ...] = (
         value_fn=lambda result: round(result.rbcp, 4),
     ),
     # BA; it can be negative, so no energy device class
-    SmartChargingSensorDescription(
+    WattPlannerSensorDescription(
         key="battery_available",
         translation_key="battery_available",
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
@@ -91,25 +91,25 @@ SENSORS: tuple[SmartChargingSensorDescription, ...] = (
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: SmartChargingConfigEntry,
+    entry: WattPlannerConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Add the sensors of a system."""
     async_add_entities(
-        [SmartChargingSensor(entry, description) for description in SENSORS]
-        + [SmartChargingStatusSensor(entry)]
+        [WattPlannerSensor(entry, description) for description in SENSORS]
+        + [WattPlannerStatusSensor(entry)]
     )
 
 
-class SmartChargingSensor(SmartChargingEntity, RestoreSensor):
+class WattPlannerSensor(WattPlannerEntity, RestoreSensor):
     """A value of the last calculation; kept outside the period and restored."""
 
-    entity_description: SmartChargingSensorDescription
+    entity_description: WattPlannerSensorDescription
 
     def __init__(
         self,
-        entry: SmartChargingConfigEntry,
-        description: SmartChargingSensorDescription,
+        entry: WattPlannerConfigEntry,
+        description: WattPlannerSensorDescription,
     ) -> None:
         """Set up the sensor."""
         super().__init__(entry, description)
@@ -146,10 +146,10 @@ class SmartChargingSensor(SmartChargingEntity, RestoreSensor):
         return self._restored_attributes or None
 
 
-class SmartChargingStatusSensor(SmartChargingEntity, SensorEntity):
+class WattPlannerStatusSensor(WattPlannerEntity, SensorEntity):
     """Ok, outside the period, or why the calculation was skipped."""
 
-    def __init__(self, entry: SmartChargingConfigEntry) -> None:
+    def __init__(self, entry: WattPlannerConfigEntry) -> None:
         """Set up the sensor."""
         super().__init__(
             entry,

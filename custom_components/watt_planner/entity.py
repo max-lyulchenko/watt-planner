@@ -1,14 +1,14 @@
-"""The base of the entities of Smart Charging."""
+"""The base of the entities of Watt Planner."""
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity import Entity, EntityDescription
 
 from .const import DOMAIN
-from .engine import SmartChargingEngine
+from .engine import WattPlannerEngine
 
 
-class SmartChargingEntity(Entity):
+class WattPlannerEntity(Entity):
     """An entity of one system, updated after each evaluation."""
 
     _attr_has_entity_name = True
@@ -16,7 +16,7 @@ class SmartChargingEntity(Entity):
 
     def __init__(
         self,
-        entry: ConfigEntry[SmartChargingEngine],
+        entry: ConfigEntry[WattPlannerEngine],
         description: EntityDescription,
     ) -> None:
         """Name the entity after the system."""

@@ -1,8 +1,8 @@
-"""Constants of Smart Charging."""
+"""Constants of Watt Planner."""
 
 from typing import Final
 
-DOMAIN: Final = "smart_charging"
+DOMAIN: Final = "watt_planner"
 
 # Step "user": the name, the predicted production and the evaluation period
 CONF_PRED_TODAY: Final = "pred_today_entity"

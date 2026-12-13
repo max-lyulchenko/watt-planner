@@ -1,4 +1,4 @@
-"""Config flow of Smart Charging: one entry per system (battery set + inverter)."""
+"""Config flow of Watt Planner: one entry per system (battery set + inverter)."""
 
 from collections.abc import Mapping
 from typing import Any, cast

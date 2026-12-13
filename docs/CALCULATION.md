@@ -1,6 +1,6 @@
-# Smart Charging: calculation
+# Watt Planner: calculation
 
-> **Prediction only.** Smart Charging calculates from the _predicted_ solar
+> **Prediction only.** Watt Planner calculates from the _predicted_ solar
 > production (Solar Forecast ML or another forecast sensor) and the
 > _expected_ load. It never reads the actual or measured production. The aim
 > is to decide, before the sun rises, how far to charge the battery from the

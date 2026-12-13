@@ -1,4 +1,4 @@
-"""The calculation of Smart Charging, as in docs/CALCULATION.md.
+"""The calculation of Watt Planner, as in docs/CALCULATION.md.
 
 Pure functions, without Home Assistant, so that they can be tested apart.
 The names follow the document: E_pred, E_batt, E_load, BA, RBC_raw, RBCp and

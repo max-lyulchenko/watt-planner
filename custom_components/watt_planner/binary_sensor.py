@@ -1,4 +1,4 @@
-"""Binary sensor of Smart Charging: whether the evaluation period is on."""
+"""Binary sensor of Watt Planner: whether the evaluation period is on."""
 
 from homeassistant.components.binary_sensor import (
     BinarySensorEntity,
@@ -8,8 +8,8 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from . import SmartChargingConfigEntry
-from .entity import SmartChargingEntity
+from . import WattPlannerConfigEntry
+from .entity import WattPlannerEntity
 
 IN_PERIOD = BinarySensorEntityDescription(
     key="in_period",
@@ -20,14 +20,14 @@ IN_PERIOD = BinarySensorEntityDescription(
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: SmartChargingConfigEntry,
+    entry: WattPlannerConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Add the binary sensor of a system."""
     async_add_entities([InPeriodBinarySensor(entry, IN_PERIOD)])
 
 
-class InPeriodBinarySensor(SmartChargingEntity, BinarySensorEntity):
+class InPeriodBinarySensor(WattPlannerEntity, BinarySensorEntity):
     """On in the evaluation period, when the required charge is calculated."""
 
     @property

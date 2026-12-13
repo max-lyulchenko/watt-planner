@@ -5,7 +5,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 import pytest
 
-from custom_components.smart_charging.const import DOMAIN
+from custom_components.watt_planner.const import DOMAIN
 
 from .conftest import PRED_TODAY, PRED_TOMORROW, TARGET_PERCENT
 

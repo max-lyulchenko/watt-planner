@@ -4,7 +4,7 @@ from datetime import time
 
 import pytest
 
-from custom_components.smart_charging.calculation import (
+from custom_components.watt_planner.calculation import (
     Inputs,
     InvalidInput,
     calculate,
@@ -14,7 +14,7 @@ from custom_components.smart_charging.calculation import (
     target_value,
     to_percent,
 )
-from custom_components.smart_charging.const import (
+from custom_components.watt_planner.const import (
     LOAD_UNIT_KWH,
     LOAD_UNIT_PERCENT,
     SCALE_FRACTION,

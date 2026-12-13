@@ -1,10 +1,10 @@
 {
-  "title": "Smart Charging",
+  "title": "Watt Planner",
   "config": {
     "step": {
       "user": {
         "title": "Predicted production and period",
-        "description": "Smart Charging calculates from the predicted solar production, like that of Solar Forecast ML, never from the actual production. It works in the evaluation period: in the evening it uses the prediction for tomorrow, after midnight the prediction for today.",
+        "description": "Watt Planner calculates from the predicted solar production, like that of Solar Forecast ML, never from the actual production. It works in the evaluation period: in the evening it uses the prediction for tomorrow, after midnight the prediction for today.",
         "data": {
           "name": "Name of the system",
           "pred_tomorrow_entity": "Predicted production tomorrow",
@@ -74,70 +74,70 @@
   "options": {
     "step": {
       "init": {
-        "title": "[%key:component::smart_charging::config::step::user::title%]",
-        "description": "[%key:component::smart_charging::config::step::user::description%]",
+        "title": "[%key:component::watt_planner::config::step::user::title%]",
+        "description": "[%key:component::watt_planner::config::step::user::description%]",
         "data": {
-          "pred_tomorrow_entity": "[%key:component::smart_charging::config::step::user::data::pred_tomorrow_entity%]",
-          "pred_today_entity": "[%key:component::smart_charging::config::step::user::data::pred_today_entity%]",
-          "period_start": "[%key:component::smart_charging::config::step::user::data::period_start%]",
-          "period_end": "[%key:component::smart_charging::config::step::user::data::period_end%]"
+          "pred_tomorrow_entity": "[%key:component::watt_planner::config::step::user::data::pred_tomorrow_entity%]",
+          "pred_today_entity": "[%key:component::watt_planner::config::step::user::data::pred_today_entity%]",
+          "period_start": "[%key:component::watt_planner::config::step::user::data::period_start%]",
+          "period_end": "[%key:component::watt_planner::config::step::user::data::period_end%]"
         },
         "data_description": {
-          "pred_tomorrow_entity": "[%key:component::smart_charging::config::step::user::data_description::pred_tomorrow_entity%]",
-          "pred_today_entity": "[%key:component::smart_charging::config::step::user::data_description::pred_today_entity%]",
-          "period_start": "[%key:component::smart_charging::config::step::user::data_description::period_start%]",
-          "period_end": "[%key:component::smart_charging::config::step::user::data_description::period_end%]"
+          "pred_tomorrow_entity": "[%key:component::watt_planner::config::step::user::data_description::pred_tomorrow_entity%]",
+          "pred_today_entity": "[%key:component::watt_planner::config::step::user::data_description::pred_today_entity%]",
+          "period_start": "[%key:component::watt_planner::config::step::user::data_description::period_start%]",
+          "period_end": "[%key:component::watt_planner::config::step::user::data_description::period_end%]"
         }
       },
       "battery": {
-        "title": "[%key:component::smart_charging::config::step::battery::title%]",
-        "description": "[%key:component::smart_charging::config::step::battery::description%]",
+        "title": "[%key:component::watt_planner::config::step::battery::title%]",
+        "description": "[%key:component::watt_planner::config::step::battery::description%]",
         "data": {
-          "battery_capacity": "[%key:component::smart_charging::config::step::battery::data::battery_capacity%]",
-          "battery_capacity_entity": "[%key:component::smart_charging::config::step::battery::data::battery_capacity_entity%]",
-          "battery_voltage": "[%key:component::smart_charging::config::step::battery::data::battery_voltage%]",
-          "battery_voltage_entity": "[%key:component::smart_charging::config::step::battery::data::battery_voltage_entity%]",
-          "expected_load_unit": "[%key:component::smart_charging::config::step::battery::data::expected_load_unit%]",
-          "expected_load": "[%key:component::smart_charging::config::step::battery::data::expected_load%]",
-          "expected_load_entity": "[%key:component::smart_charging::config::step::battery::data::expected_load_entity%]"
+          "battery_capacity": "[%key:component::watt_planner::config::step::battery::data::battery_capacity%]",
+          "battery_capacity_entity": "[%key:component::watt_planner::config::step::battery::data::battery_capacity_entity%]",
+          "battery_voltage": "[%key:component::watt_planner::config::step::battery::data::battery_voltage%]",
+          "battery_voltage_entity": "[%key:component::watt_planner::config::step::battery::data::battery_voltage_entity%]",
+          "expected_load_unit": "[%key:component::watt_planner::config::step::battery::data::expected_load_unit%]",
+          "expected_load": "[%key:component::watt_planner::config::step::battery::data::expected_load%]",
+          "expected_load_entity": "[%key:component::watt_planner::config::step::battery::data::expected_load_entity%]"
         },
         "data_description": {
-          "battery_capacity": "[%key:component::smart_charging::config::step::battery::data_description::battery_capacity%]",
-          "battery_capacity_entity": "[%key:component::smart_charging::config::step::battery::data_description::battery_capacity_entity%]",
-          "battery_voltage": "[%key:component::smart_charging::config::step::battery::data_description::battery_voltage%]",
-          "battery_voltage_entity": "[%key:component::smart_charging::config::step::battery::data_description::battery_voltage_entity%]",
-          "expected_load_unit": "[%key:component::smart_charging::config::step::battery::data_description::expected_load_unit%]",
-          "expected_load": "[%key:component::smart_charging::config::step::battery::data_description::expected_load%]",
-          "expected_load_entity": "[%key:component::smart_charging::config::step::battery::data_description::expected_load_entity%]"
+          "battery_capacity": "[%key:component::watt_planner::config::step::battery::data_description::battery_capacity%]",
+          "battery_capacity_entity": "[%key:component::watt_planner::config::step::battery::data_description::battery_capacity_entity%]",
+          "battery_voltage": "[%key:component::watt_planner::config::step::battery::data_description::battery_voltage%]",
+          "battery_voltage_entity": "[%key:component::watt_planner::config::step::battery::data_description::battery_voltage_entity%]",
+          "expected_load_unit": "[%key:component::watt_planner::config::step::battery::data_description::expected_load_unit%]",
+          "expected_load": "[%key:component::watt_planner::config::step::battery::data_description::expected_load%]",
+          "expected_load_entity": "[%key:component::watt_planner::config::step::battery::data_description::expected_load_entity%]"
         }
       },
       "charging": {
-        "title": "[%key:component::smart_charging::config::step::charging::title%]",
-        "description": "[%key:component::smart_charging::config::step::charging::description%]",
+        "title": "[%key:component::watt_planner::config::step::charging::title%]",
+        "description": "[%key:component::watt_planner::config::step::charging::description%]",
         "data": {
-          "charge_min": "[%key:component::smart_charging::config::step::charging::data::charge_min%]",
-          "charge_max": "[%key:component::smart_charging::config::step::charging::data::charge_max%]",
-          "min_change": "[%key:component::smart_charging::config::step::charging::data::min_change%]",
-          "targets_percent": "[%key:component::smart_charging::config::step::charging::data::targets_percent%]",
-          "targets_fraction": "[%key:component::smart_charging::config::step::charging::data::targets_fraction%]"
+          "charge_min": "[%key:component::watt_planner::config::step::charging::data::charge_min%]",
+          "charge_max": "[%key:component::watt_planner::config::step::charging::data::charge_max%]",
+          "min_change": "[%key:component::watt_planner::config::step::charging::data::min_change%]",
+          "targets_percent": "[%key:component::watt_planner::config::step::charging::data::targets_percent%]",
+          "targets_fraction": "[%key:component::watt_planner::config::step::charging::data::targets_fraction%]"
         },
         "data_description": {
-          "charge_min": "[%key:component::smart_charging::config::step::charging::data_description::charge_min%]",
-          "charge_max": "[%key:component::smart_charging::config::step::charging::data_description::charge_max%]",
-          "min_change": "[%key:component::smart_charging::config::step::charging::data_description::min_change%]",
-          "targets_percent": "[%key:component::smart_charging::config::step::charging::data_description::targets_percent%]",
-          "targets_fraction": "[%key:component::smart_charging::config::step::charging::data_description::targets_fraction%]"
+          "charge_min": "[%key:component::watt_planner::config::step::charging::data_description::charge_min%]",
+          "charge_max": "[%key:component::watt_planner::config::step::charging::data_description::charge_max%]",
+          "min_change": "[%key:component::watt_planner::config::step::charging::data_description::min_change%]",
+          "targets_percent": "[%key:component::watt_planner::config::step::charging::data_description::targets_percent%]",
+          "targets_fraction": "[%key:component::watt_planner::config::step::charging::data_description::targets_fraction%]"
         }
       }
     },
     "error": {
-      "same_start_end": "[%key:component::smart_charging::config::error::same_start_end%]",
-      "same_prediction": "[%key:component::smart_charging::config::error::same_prediction%]",
-      "no_capacity": "[%key:component::smart_charging::config::error::no_capacity%]",
-      "no_voltage": "[%key:component::smart_charging::config::error::no_voltage%]",
-      "no_load": "[%key:component::smart_charging::config::error::no_load%]",
-      "min_max_charge": "[%key:component::smart_charging::config::error::min_max_charge%]",
-      "same_target": "[%key:component::smart_charging::config::error::same_target%]"
+      "same_start_end": "[%key:component::watt_planner::config::error::same_start_end%]",
+      "same_prediction": "[%key:component::watt_planner::config::error::same_prediction%]",
+      "no_capacity": "[%key:component::watt_planner::config::error::no_capacity%]",
+      "no_voltage": "[%key:component::watt_planner::config::error::no_voltage%]",
+      "no_load": "[%key:component::watt_planner::config::error::no_load%]",
+      "min_max_charge": "[%key:component::watt_planner::config::error::min_max_charge%]",
+      "same_target": "[%key:component::watt_planner::config::error::same_target%]"
     }
   },
   "selector": {

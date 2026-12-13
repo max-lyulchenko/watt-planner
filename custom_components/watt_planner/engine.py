@@ -76,7 +76,7 @@ def _parse_time(value: str) -> time:
     return parsed
 
 
-class SmartChargingEngine:
+class WattPlannerEngine:
     """Calculates the required charge of one system and writes it to targets."""
 
     def __init__(self, hass: HomeAssistant, options: Mapping[str, Any]) -> None:
