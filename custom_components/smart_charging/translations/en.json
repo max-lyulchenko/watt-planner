@@ -1,0 +1,199 @@
+{
+  "title": "Smart Charging",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Predicted production and period",
+        "description": "Smart Charging calculates from the predicted solar production, like that of Solar Forecast ML, never from the actual production. It works in the evaluation period: in the evening it uses the prediction for tomorrow, after midnight the prediction for today.",
+        "data": {
+          "name": "Name of the system",
+          "pred_tomorrow_entity": "Predicted production tomorrow",
+          "pred_today_entity": "Predicted production today",
+          "period_start": "Period start",
+          "period_end": "Period end"
+        },
+        "data_description": {
+          "name": "One system is a battery set and its inverter.",
+          "pred_tomorrow_entity": "A sensor of the predicted solar production for tomorrow, in kWh (Wh and MWh are converted).",
+          "pred_today_entity": "A sensor of the predicted solar production for today, in kWh.",
+          "period_start": "From this time on, the required charge is calculated, e.g. 18:00.",
+          "period_end": "Until this time, e.g. 06:00. Outside the period, the sensors keep their last values and nothing is written."
+        }
+      },
+      "battery": {
+        "title": "Battery and expected load",
+        "description": "Give each value as a number, or as an entity that holds it. An entity wins over the number.",
+        "data": {
+          "battery_capacity": "Battery capacity",
+          "battery_capacity_entity": "Battery capacity entity",
+          "battery_voltage": "Battery voltage",
+          "battery_voltage_entity": "Battery voltage entity",
+          "expected_load_unit": "Unit of the expected load",
+          "expected_load": "Expected load",
+          "expected_load_entity": "Expected load entity"
+        },
+        "data_description": {
+          "battery_capacity": "C_Ah, in Ah.",
+          "battery_capacity_entity": "An entity with the capacity in Ah.",
+          "battery_voltage": "U_V, in V.",
+          "battery_voltage_entity": "An entity with the voltage in V.",
+          "expected_load_unit": "kWh, or % of the battery energy.",
+          "expected_load": "L: the energy used until the sun takes over, in the unit above.",
+          "expected_load_entity": "An entity with the expected load, in the unit above."
+        }
+      },
+      "charging": {
+        "title": "Charging and targets",
+        "description": "The required charge is kept between the minimum and the maximum, and written to the targets only when it differs from their value by at least the minimum change.",
+        "data": {
+          "charge_min": "Minimum charge",
+          "charge_max": "Maximum charge",
+          "min_change": "Minimum change to write",
+          "targets_percent": "Targets in %",
+          "targets_fraction": "Targets as a fraction"
+        },
+        "data_description": {
+          "charge_min": "RBC_min: the required charge is never lower.",
+          "charge_max": "RBC_max: the required charge is never higher.",
+          "min_change": "Δ_min, in percentage points: smaller differences are not written.",
+          "targets_percent": "Number entities that get the required charge in % (0–100), like the charge limit of an inverter.",
+          "targets_fraction": "Number entities that get the required charge as a fraction (0–1)."
+        }
+      }
+    },
+    "error": {
+      "same_start_end": "The start and the end of the period must differ.",
+      "same_prediction": "The predictions for today and for tomorrow must be different entities.",
+      "no_capacity": "Give the battery capacity as a number above 0, or an entity.",
+      "no_voltage": "Give the battery voltage as a number above 0, or an entity.",
+      "no_load": "Give the expected load as a number, or an entity.",
+      "min_max_charge": "The minimum charge must be lower than the maximum charge.",
+      "same_target": "A target can be in % or a fraction, not both."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Predicted production and period",
+        "description": "Smart Charging calculates from the predicted solar production, like that of Solar Forecast ML, never from the actual production. It works in the evaluation period: in the evening it uses the prediction for tomorrow, after midnight the prediction for today.",
+        "data": {
+          "pred_tomorrow_entity": "Predicted production tomorrow",
+          "pred_today_entity": "Predicted production today",
+          "period_start": "Period start",
+          "period_end": "Period end"
+        },
+        "data_description": {
+          "pred_tomorrow_entity": "A sensor of the predicted solar production for tomorrow, in kWh (Wh and MWh are converted).",
+          "pred_today_entity": "A sensor of the predicted solar production for today, in kWh.",
+          "period_start": "From this time on, the required charge is calculated, e.g. 18:00.",
+          "period_end": "Until this time, e.g. 06:00. Outside the period, the sensors keep their last values and nothing is written."
+        }
+      },
+      "battery": {
+        "title": "Battery and expected load",
+        "description": "Give each value as a number, or as an entity that holds it. An entity wins over the number.",
+        "data": {
+          "battery_capacity": "Battery capacity",
+          "battery_capacity_entity": "Battery capacity entity",
+          "battery_voltage": "Battery voltage",
+          "battery_voltage_entity": "Battery voltage entity",
+          "expected_load_unit": "Unit of the expected load",
+          "expected_load": "Expected load",
+          "expected_load_entity": "Expected load entity"
+        },
+        "data_description": {
+          "battery_capacity": "C_Ah, in Ah.",
+          "battery_capacity_entity": "An entity with the capacity in Ah.",
+          "battery_voltage": "U_V, in V.",
+          "battery_voltage_entity": "An entity with the voltage in V.",
+          "expected_load_unit": "kWh, or % of the battery energy.",
+          "expected_load": "L: the energy used until the sun takes over, in the unit above.",
+          "expected_load_entity": "An entity with the expected load, in the unit above."
+        }
+      },
+      "charging": {
+        "title": "Charging and targets",
+        "description": "The required charge is kept between the minimum and the maximum, and written to the targets only when it differs from their value by at least the minimum change.",
+        "data": {
+          "charge_min": "Minimum charge",
+          "charge_max": "Maximum charge",
+          "min_change": "Minimum change to write",
+          "targets_percent": "Targets in %",
+          "targets_fraction": "Targets as a fraction"
+        },
+        "data_description": {
+          "charge_min": "RBC_min: the required charge is never lower.",
+          "charge_max": "RBC_max: the required charge is never higher.",
+          "min_change": "Δ_min, in percentage points: smaller differences are not written.",
+          "targets_percent": "Number entities that get the required charge in % (0–100), like the charge limit of an inverter.",
+          "targets_fraction": "Number entities that get the required charge as a fraction (0–1)."
+        }
+      }
+    },
+    "error": {
+      "same_start_end": "The start and the end of the period must differ.",
+      "same_prediction": "The predictions for today and for tomorrow must be different entities.",
+      "no_capacity": "Give the battery capacity as a number above 0, or an entity.",
+      "no_voltage": "Give the battery voltage as a number above 0, or an entity.",
+      "no_load": "Give the expected load as a number, or an entity.",
+      "min_max_charge": "The minimum charge must be lower than the maximum charge.",
+      "same_target": "A target can be in % or a fraction, not both."
+    }
+  },
+  "selector": {
+    "expected_load_unit": {
+      "options": {
+        "kwh": "kWh",
+        "percent": "% of the battery energy"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "required_charge": {
+        "name": "Required charge"
+      },
+      "required_charge_fraction": {
+        "name": "Required charge (fraction)"
+      },
+      "battery_available": {
+        "name": "Potential battery available"
+      },
+      "predicted_production": {
+        "name": "Predicted production used",
+        "state_attributes": {
+          "source": {
+            "name": "Prediction",
+            "state": {
+              "today": "Today",
+              "tomorrow": "Tomorrow"
+            }
+          }
+        }
+      },
+      "battery_energy": {
+        "name": "Battery energy"
+      },
+      "expected_load": {
+        "name": "Expected load"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "outside_period": "Outside the period",
+          "prediction_unavailable": "Predicted production unavailable",
+          "capacity_unavailable": "Battery capacity unavailable",
+          "voltage_unavailable": "Battery voltage unavailable",
+          "load_unavailable": "Expected load unavailable",
+          "invalid_battery": "Battery energy is zero"
+        }
+      }
+    },
+    "binary_sensor": {
+      "in_period": {
+        "name": "In evaluation period"
+      }
+    }
+  }
+}
